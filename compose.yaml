@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_USER: helpdesk
+      POSTGRES_PASSWORD: helpdesk_demo
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - helpdesk_data:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-helpdesk.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "helpdesk", "-d", "helpdesk"]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+
+volumes:
+  helpdesk_data:

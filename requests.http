@@ -1,0 +1,38 @@
+@base = http://127.0.0.1:5089
+@id = 1
+
+### 201. Скопируйте фактический id из ответа в переменную выше.
+POST {{base}}/tickets
+Content-Type: application/json
+
+{"title":"Не работает принтер"}
+
+### 200. Запись, созданная первым запросом
+GET {{base}}/tickets/{{id}}
+
+### 200. Одна последняя запись
+GET {{base}}/tickets?take=1
+
+### 400 до входа в action — query
+GET {{base}}/tickets?take=abc
+
+### 400 до входа в action — DataAnnotations
+GET {{base}}/tickets?take=0
+
+### 400 до входа в action — тип свойства JSON
+POST {{base}}/tickets
+Content-Type: application/json
+
+{"title":42}
+
+### 400 внутри action — FluentValidation
+POST {{base}}/tickets
+Content-Type: application/json
+
+{"title":"   "}
+
+### 404. Маршрут выбран, записи нет
+GET {{base}}/tickets/-1
+
+### 404. Шаблон маршрута не подходит
+GET {{base}}/tickets/abc
